@@ -161,27 +161,30 @@ The buzzer provides an audio indication that the examination session has finishe
 
 ##  🧩 System Architecture
                    
-                    ┌─────────────┐
-                    │       LPC2148   │
-                    │        ARM7     │
-                    └───────┬─────┘
-                              │
+              ┌─────────────┐
+              │   LPC2148   │
+                   ARM7     │
+               ───────┬─────┘
+                      │
        ┌────────┬─────┼──────┬───────────┐
-       │          │       │        │              │
-       ▼          ▼       ▼        ▼              ▼
-     LCD         Keypad   RTC      ADC            EINT
-       │           │       │        │              │
-       │           │       │       LM35       Pause / Resume
-       │           │       │
-       └─────────┴─────┴───────────┐
-                                           │
-                                           ▼
-                                        Exam Management
-                                           │
-                              ┌─────────┼──────────────────┐
-                              ▼           ▼                       ▼
-                         7-Segment        LEDs                    Buzzer
-                       Remaining Time    Warnings               Exam End
+       │        │     │      │           │
+       ▼        ▼     ▼      ▼           ▼
+     LCD     Keypad   RTC   ADC         EINT
+       │        │     │      │           │
+       │        │     │     LM35    Pause / Resume
+       │        │     │
+       └────────┴─────┴───────────┐
+                                  │
+                                  ▼
+                            Exam Management
+                                  │
+                        ┌─────────┼──────────────────┐
+                        ▼         ▼                  ▼
+                  7-Segment      LEDs              Buzzer
+              Remaining Time    Warnings           Exam End
+
+
+              
 
 
 ##  📁 Project Structure
