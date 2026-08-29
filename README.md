@@ -94,10 +94,10 @@ Once the configured start time is reached, the examination session begins automa
 
 The remaining examination time is displayed using a **two-digit multiplexed 7-segment display**.
 
-The system calculates:
-
-Remaining Time = Exam Duration - Elapsed Time
-Paused time is excluded from the elapsed examination time.
+The remaining examination time is calculated as:
+**Remaining Time = Exam Duration − Effective Elapsed Time**
+where the paused duration is excluded from the effective elapsed time.
+---
 
 ## ⏸️ Pause / Resume Function
 
