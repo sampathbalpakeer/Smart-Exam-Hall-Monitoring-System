@@ -25,7 +25,7 @@ The system allows the user to configure examination parameters, monitor examinat
 
 ---
 
-## ⚙️ Hardware Used
+## ⚙️ Hardware Requirements
 
 * LPC2148 ARM7 microcontroller
 * 16×2 LCD
@@ -37,18 +37,21 @@ The system allows the user to configure examination parameters, monitor examinat
 * LEDs
 * Buzzer
 * External interrupt switches
+* Connecting wires / breadboard or project hardware setup
+* Suitable power supply
 
 ---
 
-## 💻 Software and Technologies
+## 💻 Software Requirements
 
 * Embedded C
 * ARM7 / LPC2148
-* Keil µVision
-* GPIO
-* ADC
-* RTC
-* External Interrupts
+* Keil µVision IDE
+* ARM7 compiler/toolchain
+* GPIO programming
+* ADC programming
+* RTC programming
+* External interrupt programming
 * LCD interfacing
 * Keypad interfacing
 * 7-segment interfacing
@@ -69,26 +72,26 @@ The LPC2148 acts as the main controller and interfaces with the LCD, keypad, RTC
                          │    ARM7         │
                          └──────┬──────┘
                                   │
-          ┌──────────┬──────┼────────┬────────┐
-          │             │        │          │          │
-          ▼             ▼       ▼          ▼          ▼
-        LCD          Keypad      RTC        ADC        EINT
+          ┌──────────┬───────┼────────┬────────┐
+          │             │         │          │          │
+          ▼          ▼           ▼          ▼          ▼
+        LCD        Keypad        RTC        ADC        EINT
                                              │       Pause / Resume
                                             LM35
                                              │
                                              ▼
                                       Temperature
                                       Monitoring
-                               
-                                 ┌───────────────┐
-                                 │ Exam Management   │
-                                 └───────┬───────┘
-                                           │
-                              ┌─────────┼─────────┐
-                              ▼           ▼            ▼
-                         7-Segment       LEDs         Buzzer
-                        Remaining       Warnings     Exam End
-                           Time
+
+                                ┌─────────────────┐
+                                │ Exam Management      │
+                                └────────┬────────┘
+                                            │
+                              ┌──────────┼──────────┐
+                              ▼             ▼            ▼
+                         7-Segment         LEDs       Buzzer
+                         Remaining        Warnings    Exam End
+                            Time
 ```
 
 ---
@@ -327,6 +330,154 @@ Exam Completed
 
 ---
 
+## 🛠️ Build and Execution
+
+### 1. Open the Project
+
+Open the project source files in **Keil µVision** with the appropriate ARM7/LPC2148 project configuration.
+
+### 2. Configure the Target
+
+Select the target device and configure the project for the **LPC2148 ARM7 microcontroller**.
+
+### 3. Add Source Files
+
+Make sure all required source and header files are included in the Keil project.
+
+### 4. Compile the Project
+
+Build the project using the Keil build option and check for compilation errors and warnings.
+
+### 5. Generate the HEX File
+
+Configure the project to generate the required `.hex` file after a successful build.
+
+### 6. Program the Microcontroller
+
+Use a compatible LPC2148 programming/flashing tool to transfer the generated HEX file to the microcontroller.
+
+### 7. Connect the Hardware
+
+Connect the LCD, keypad, RTC, LM35, 7-segment display, LEDs, buzzer, and external interrupt switches according to the project hardware configuration.
+
+### 8. Run the System
+
+Power on the system and verify initialization, configuration, examination timing, temperature monitoring, pause/resume operation, LED warnings, and examination completion.
+
+---
+
+## 🧪 Testing and Verification
+
+Each major module was tested individually before integrating it into the complete system.
+
+| Module             | Test Performed      | Expected Result                                    |
+| ------------------ | ------------------- | -------------------------------------------------- |
+| LCD                | Display test        | Text and values displayed correctly                |
+| Keypad             | Key press test      | Correct key input detected                         |
+| RTC                | Time/date test      | Correct time and date displayed                    |
+| ADC + LM35         | Temperature test    | Temperature measured and displayed                 |
+| 7-Segment          | Countdown test      | Remaining time displayed correctly                 |
+| External Interrupt | Pause/resume test   | Examination pauses and resumes correctly           |
+| LEDs               | Warning test        | Correct LED activated according to remaining time  |
+| Buzzer             | Completion test     | Buzzer activates when examination ends             |
+| Password           | Authentication test | Configuration accessible only after valid password |
+
+### Integrated Testing
+
+After individual module verification, the modules were integrated and tested as a complete system.
+
+The following complete flow was verified:
+
+```text
+Power ON
+   ↓
+Peripheral Initialization
+   ↓
+Password Authentication
+   ↓
+Exam Configuration
+   ↓
+Exam Start
+   ↓
+Countdown
+   ↓
+Temperature Monitoring
+   ↓
+Pause / Resume
+   ↓
+LED Warnings
+   ↓
+Exam Completion
+   ↓
+Buzzer Alert
+```
+
+---
+
+## 📸 Output and Demonstration
+
+The repository contains real project demonstration images showing the implemented hardware and system output.
+
+### Keypad and LCD Output
+
+![Keypad and LCD Display](images/keypad_and_display.jpg)
+
+### Complete Hardware Setup
+
+![Project Hardware](images/project_hardware.jpg)
+
+### Temperature Monitoring Output
+
+![Temperature Display](images/temperature_display.jpg)
+
+These images provide visual evidence of the implemented hardware and system operation.
+
+---
+
+## ⚠️ Challenges Faced and Solutions
+
+### 1. Multiplexed 7-Segment Display
+
+**Challenge:**
+Displaying the remaining examination time using a two-digit multiplexed 7-segment display requires continuous refreshing of both digits.
+
+**Solution:**
+Implemented multiplexing logic with appropriate timing and digit selection to provide a stable display.
+
+### 2. Pause / Resume Timing
+
+**Challenge:**
+The examination countdown should not decrease while the examination is paused.
+
+**Solution:**
+The pause time is recorded and excluded from the effective elapsed examination time.
+
+### 3. Temperature Measurement
+
+**Challenge:**
+The LM35 provides an analog voltage that must be converted into a meaningful temperature value.
+
+**Solution:**
+The ADC is used to convert the analog signal into a digital value, which is then processed to calculate the temperature.
+
+### 4. External Interrupt Handling
+
+**Challenge:**
+Configuration and pause/resume operations must respond to external events without affecting normal system operation.
+
+**Solution:**
+External interrupts and the VIC interrupt controller are used to handle event-driven operations.
+
+### 5. Multiple Peripheral Integration
+
+**Challenge:**
+Several peripherals must operate together while maintaining correct timing and system behavior.
+
+**Solution:**
+Each module was developed and tested individually before integrating the modules into the final application.
+
+---
+
 ## 📚 Embedded Concepts Demonstrated
 
 This project demonstrates practical implementation of:
@@ -347,6 +498,7 @@ This project demonstrates practical implementation of:
 * Embedded timing and delays
 * Password-based access control
 * Real-time event handling
+* Modular peripheral integration
 
 ---
 
